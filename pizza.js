@@ -6,6 +6,7 @@ const pizza = pizzas.find(item => item.id === pizzaId);
 const pizzaDetails = document.querySelector('#pizza-details');
 
 if (pizza) {
+    document.title = `${pizza.name} - Корочка`;
     pizzaDetails.innerHTML = `
         <div class="pizza-detail">
             <img src="${pizza.image}" alt="${pizza.name}">
@@ -18,6 +19,7 @@ if (pizza) {
     <button class="size-button active" data-size="25">25 см</button>
     <button class="size-button" data-size="30">30 см</button>
     <button class="size-button" data-size="35">35 см</button>
+    
 </div>
 
 <button class="detail-add-button" type="button">В корзину +</button>

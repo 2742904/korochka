@@ -385,3 +385,71 @@ margin-bottom: 30px;
         flex-wrap: wrap;
     }
 }
+.pizza-page {
+    padding: 40px 0 80px;
+    min-height: 70vh;
+}
+
+.pizza-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 50px;
+    align-items: center;
+}
+
+.pizza-detail > img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.pizza-detail-info h1 {
+    font-size: clamp(32px, 4vw, 56px);
+    margin: 0 0 20px;
+    letter-spacing: -2px;
+}
+
+.pizza-detail-info p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #626761;
+}
+
+#detail-price {
+    font-size: 32px;
+    margin: 20px 0;
+}
+
+.back-link {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: #c34d30;
+}
+
+.detail-cart-link {
+    border: none;
+}
+
+@media (max-width: 760px) {
+    .pizza-page {
+        padding: 25px 0 50px;
+    }
+
+    .pizza-detail {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .pizza-page-header {
+        margin-bottom: 25px;
+    }
+
+    .detail-add-button {
+        width: 100%;
+    }
+}
