@@ -9,7 +9,21 @@ function addToCart(pizzaId, size) {
     const item = cart.find(function(element) {
         return element.id === pizzaId && (element.size || 25) === size;
     });
+function syncCart() {
+    cart = cart.filter(function(item) {
+        return pizzas.some(function(pizza) {
+            return pizza.id === item.id;
+        });
+    });
 
+    saveCart();
+
+    const mainCount = document.querySelector('#cart-count');
+    const detailCount = document.querySelector('#detail-cart-count');
+
+    if (mainCount) mainCount.textContent = getCartCount();
+    if (detailCount) detailCount.textContent = getCartCount();
+}
     if (item) {
         item.quantity++;
     } else {
@@ -30,6 +44,7 @@ function getCartCount() {
 }
 
 function renderCart() {
+    syncCart();
     const cartItems = document.querySelector('#cart-items');
     const cartTotal = document.querySelector('#cart-total');
 
@@ -77,6 +92,21 @@ function renderCart() {
             saveCart();
             renderCart();
         });
+        function syncCart() {
+    cart = cart.filter(function(item) {
+        return pizzas.some(function(pizza) {
+            return pizza.id === item.id;
+        });
+    });
+
+    saveCart();
+
+    const mainCount = document.querySelector('#cart-count');
+    const detailCount = document.querySelector('#detail-cart-count');
+
+    if (mainCount) mainCount.textContent = getCartCount();
+    if (detailCount) detailCount.textContent = getCartCount();
+}
 
         row.querySelector('.minus-button').addEventListener('click', function() {
             item.quantity--;
@@ -139,3 +169,18 @@ orderForm.addEventListener('submit', function(event) {
     orderForm.hidden = true;
     document.querySelector('#cart-modal').hidden = true;
 });
+function syncCart() {
+    cart = cart.filter(function(item) {
+        return pizzas.some(function(pizza) {
+            return pizza.id === item.id;
+        });
+    });
+
+    saveCart();
+
+    const mainCount = document.querySelector('#cart-count');
+    const detailCount = document.querySelector('#detail-cart-count');
+
+    if (mainCount) mainCount.textContent = getCartCount();
+    if (detailCount) detailCount.textContent = getCartCount();
+}

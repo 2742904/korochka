@@ -1,13 +1,19 @@
+async function initPizzaPage() {
+    const details = document.querySelector('#pizza-details');
+    details.textContent = 'Загрузка...';
 
-const params = new URLSearchParams(window.location.search);
-const pizzaId = Number(params.get('id'));
+    try {
+        await loadPizzas();
+        syncCart();
+        const params = new URLSearchParams(window.location.search);
+        const pizzaId = Number(params.get('id'));
 
-const pizza = pizzas.find(item => item.id === pizzaId);
-const pizzaDetails = document.querySelector('#pizza-details');
+        const pizza = pizzas.find(item => item.id === pizzaId);
+        const pizzaDetails = document.querySelector('#pizza-details');
 
-if (pizza) {
-    document.title = `${pizza.name} - Корочка`;
-    pizzaDetails.innerHTML = `
+        if (pizza) {
+            document.title = `${pizza.name} - Корочка`;
+            pizzaDetails.innerHTML = `
         <div class="pizza-detail">
             <img src="${pizza.image}" alt="${pizza.name}">
             <div class="pizza-detail-info">
@@ -26,57 +32,64 @@ if (pizza) {
             </div>
         </div>
     `;
-} else {
-    pizzaDetails.innerHTML = '<h2>Пицца не найдена</h2>';
-}
+        } else {
+            pizzaDetails.innerHTML = '<h2>Пицца не найдена</h2>';
+        }
 
-if (pizza) {
-    const sizeButtons = document.querySelectorAll('.pizza-detail .size-button');
-    const priceElement = document.querySelector('#detail-price');
+        if (pizza) {
+            const sizeButtons = document.querySelectorAll('.pizza-detail .size-button');
+            const priceElement = document.querySelector('#detail-price');
 
-    sizeButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            const selectedSize = Number(button.dataset.size);
-            const newPrice = getPizzaPrice(pizza, selectedSize);
+            sizeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const selectedSize = Number(button.dataset.size);
+                    const newPrice = getPizzaPrice(pizza, selectedSize);
 
-            sizeButtons.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
+                    sizeButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
 
-            priceElement.textContent = `${newPrice.toLocaleString('ru-RU')} ₸`;
-        });
-    });
-}
-if (pizza) {
-    const addButton = document.querySelector('.detail-add-button');
+                    priceElement.textContent = `${newPrice.toLocaleString('ru-RU')} ₸`;
+                });
+            });
+        }
+        if (pizza) {
+            const addButton = document.querySelector('.detail-add-button');
 
-    addButton.addEventListener('click', function() {
-        const activeSize = document.querySelector('.pizza-detail .size-button.active');
-        const selectedSize = Number(activeSize.dataset.size);
+            addButton.addEventListener('click', function () {
+                const activeSize = document.querySelector('.pizza-detail .size-button.active');
+                const selectedSize = Number(activeSize.dataset.size);
 
-        addToCart(pizza.id, selectedSize);
+                addToCart(pizza.id, selectedSize);
+                detailCartCount.textContent = getCartCount();
+                console.log('Корзина после добавления:', cart);
+                console.log('Сохранено:', localStorage.getItem('pizzaCart'));
+
+                addButton.textContent = 'Добавлено ✓';
+
+                setTimeout(function () {
+                    addButton.textContent = 'В корзину +';
+                }, 1200);
+            });
+        }
+        const detailCartCount = document.querySelector('#detail-cart-count');
+
         detailCartCount.textContent = getCartCount();
-        console.log('Корзина после добавления:', cart);
-        console.log('Сохранено:', localStorage.getItem('pizzaCart'));
+        const detailCartButton = document.querySelector('#detail-cart-button');
+        const detailCartModal = document.querySelector('#cart-modal');
+        const detailCloseCart = document.querySelector('#close-cart');
 
-        addButton.textContent = 'Добавлено ✓';
+        detailCartButton.addEventListener('click', function () {
+            renderCart();
+            detailCartModal.hidden = false;
+        });
 
-        setTimeout(function() {
-            addButton.textContent = 'В корзину +';
-        }, 1200);
-    });
+        detailCloseCart.addEventListener('click', function () {
+            detailCartModal.hidden = true;
+        });
+    } catch (error) {
+        details.textContent = 'Не удалось загрузить меню';
+        console.error(error);
+    }
 }
-const detailCartCount = document.querySelector('#detail-cart-count');
 
-detailCartCount.textContent = getCartCount();
-const detailCartButton = document.querySelector('#detail-cart-button');
-const detailCartModal = document.querySelector('#cart-modal');
-const detailCloseCart = document.querySelector('#close-cart');
-
-detailCartButton.addEventListener('click', function() {
-    renderCart();
-    detailCartModal.hidden = false;
-});
-
-detailCloseCart.addEventListener('click', function() {
-    detailCartModal.hidden = true;
-});
+initPizzaPage();

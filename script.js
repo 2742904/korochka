@@ -44,6 +44,13 @@ const cartCount = document.querySelector('#cart-count');
 let count = getCartCount();
 
 cartCount.textContent = count;
+async function initMenu() {
+    pizzaGrid.textContent = 'Загрузка...';
+
+    try {
+        await loadPizzas();
+        syncCart();
+        pizzaGrid.innerHTML = '';
 pizzas.forEach(function(pizza) {
     const card = document.createElement('article');
     card.classList.add('pizza-card');
@@ -56,7 +63,7 @@ pizzas.forEach(function(pizza) {
     <div class="pizza-info">
         <h3>
     <a href="pizza.html?id=${pizza.id}">${pizza.name}</a>
-    <span>0${pizza.id}</span>
+    <span>${String(pizza.id).padStart(2, '0')}</span>
 </h3>
         <p>${pizza.description}</p>
 
@@ -102,16 +109,28 @@ addButton.addEventListener('click', function() {
     cartCount.textContent = count;
 });
 
-});
+        });
+    } catch (error) {
+        pizzaGrid.textContent = 'Не удалось загрузить меню';
+        console.error(error);
+    }
+}
+
+initMenu();
+
 const cartButton = document.querySelector('.cart-button');
 const cartModal = document.querySelector('#cart-modal');
 const closeCart = document.querySelector('#close-cart');
 
-cartButton.addEventListener('click', function() {
-    renderCart();
-    cartModal.hidden = false;
+cartButton.addEventListener('click', async function() {
+    try {
+        await loadPizzas();
+        renderCart();
+        cartModal.hidden = false;
+    } catch (error) {
+        console.error(error);
+    }
 });
-
 closeCart.addEventListener('click', function() {
     cartModal.hidden = true;
 });
