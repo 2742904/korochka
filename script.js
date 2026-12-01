@@ -89,7 +89,7 @@ sizeButtons.forEach(function(button) {
 
         button.classList.add('active');
 
-        const newPrice = pizza.price + (selectedSize - 25) * 100;
+        const newPrice = getPizzaPrice(pizza, selectedSize);
         priceElement.textContent = newPrice.toLocaleString('ru-RU') + ' ₸';
     });
 });

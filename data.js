@@ -54,3 +54,6 @@ const pizzas = [
     image: 'https://images.pexels.com/photos/20117304/pexels-photo-20117304.jpeg?auto=compress&cs=tinysrgb&w=700&fm=webp'
 }
 ];
+function getPizzaPrice(pizza, size) {
+    return pizza.price + (size - 25) * 100;
+}

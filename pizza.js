@@ -37,7 +37,7 @@ if (pizza) {
     sizeButtons.forEach(button => {
         button.addEventListener('click', () => {
             const selectedSize = Number(button.dataset.size);
-            const newPrice = pizza.price + (selectedSize - 25) * 100;
+            const newPrice = getPizzaPrice(pizza, selectedSize);
 
             sizeButtons.forEach(btn => btn.classList.remove('active'));
             button.classList.add('active');

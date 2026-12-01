@@ -58,7 +58,7 @@ function renderCart() {
         if (!pizza) return;
 
         const size = item.size || 25;
-        const itemPrice = pizza.price + (size - 25) * 100;
+        const itemPrice = getPizzaPrice(pizza, size);
         total += itemPrice * item.quantity;
 
         const row = document.createElement('div');
