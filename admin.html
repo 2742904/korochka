@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админка - Корочка</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">корочка<span>.</span></a>
+            <a href="index.html">На главную ↗</a>
+        </div>
+    </header>
+
+    <main class="container admin-page">
+        <h1>Панель управления</h1>
+
+        <section class="admin-section">
+            <div class="admin-section-header">
+                <h2>Управление меню</h2>
+                <button id="reset-pizzas">Сбросить к исходным</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Фото</th>
+                            <th>Название</th>
+                            <th>Цена</th>
+                            <th>Категории</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pizza-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <h2 id="form-title">Добавить пиццу</h2>
+
+            <form id="pizza-form" novalidate>
+                <div class="form-field">
+                    <label for="pizza-name">Название</label>
+                    <input type="text" id="pizza-name">
+                    <span class="field-error" id="name-error"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="pizza-description">Описание</label>
+                    <textarea id="pizza-description"></textarea>
+                    <span class="field-error" id="description-error"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="pizza-price">Цена (₸)</label>
+                    <input type="number" id="pizza-price">
+                    <span class="field-error" id="price-error"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="pizza-weight">Вес (г)</label>
+                    <input type="number" id="pizza-weight">
+                    <span class="field-error" id="weight-error"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="pizza-image">Ссылка на картинку</label>
+                    <input type="url" id="pizza-image">
+                    <span class="field-error" id="image-error"></span>
+                    <img id="image-preview" alt="Превью пиццы" hidden>
+                </div>
+
+                <fieldset class="form-field">
+                    <legend>Категории</legend>
+
+                    <label>
+                        <input type="checkbox" name="category" value="meat">
+                        Мясная
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="category" value="vegetarian">
+                        Вегетарианская
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="category" value="spicy">
+                        Острая
+                    </label>
+
+                    <span class="field-error" id="categories-error"></span>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-pizza">Добавить</button>
+                    <button type="button" id="cancel-edit" hidden>Отмена</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-section">
+            <h2>Заказы</h2>
+
+            <div class="order-filters">
+                <button data-status="all">Все</button>
+                <button data-status="Новый">Новые</button>
+                <button data-status="Готовится">Готовятся</button>
+                <button data-status="Доставлен">Доставлены</button>
+            </div>
+
+            <div id="orders-list"></div>
+        </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
