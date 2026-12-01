@@ -270,3 +270,106 @@ function resetPizzaForm() {
 }
 
 cancelButton.addEventListener('click', resetPizzaForm);
+const ordersList = document.querySelector('#orders-list');
+
+function loadOrders() {
+    return JSON.parse(localStorage.getItem('orders') || '[]');
+}
+
+let currentFilter = 'all';
+
+function renderOrders() {
+    const orders = loadOrders().filter(function(order) {
+        return currentFilter === 'all' || order.status === currentFilter;
+    });
+
+    ordersList.innerHTML = '';
+
+    if (orders.length === 0) {
+        ordersList.textContent = 'Заказов пока нет';
+        return;
+    }
+
+    orders.sort(function(a, b) {
+        return new Date(b.date) - new Date(a.date);
+    });
+
+    orders.forEach(function(order) {
+        const card = document.createElement('div');
+        card.className = 'order-card';
+
+        const heading = document.createElement('h3');
+        heading.textContent = 'Заказ №' + order.id.slice(0, 8);
+
+        const customer = document.createElement('p');
+        customer.textContent = 'Клиент: ' + order.name;
+
+        const phone = document.createElement('p');
+        phone.textContent = 'Телефон: ' + order.phone;
+
+        const date = document.createElement('p');
+        date.textContent = new Date(order.date).toLocaleString('ru-RU');
+
+        const items = document.createElement('ul');
+
+        order.items.forEach(function(item) {
+            const li = document.createElement('li');
+
+            li.textContent = `${item.name} — ${item.size} см × ${item.quantity} шт. — ${(item.price * item.quantity).toLocaleString('ru-RU')} ₸`;
+
+            items.appendChild(li);
+        });
+
+        const total = document.createElement('h3');
+        total.textContent = 'Итого: ' + order.total.toLocaleString('ru-RU') + ' ₸';
+
+        const status = document.createElement('select');
+
+['Новый', 'Готовится', 'Доставлен'].forEach(function(value) {
+    const option = document.createElement('option');
+
+    option.value = value;
+    option.textContent = value;
+    option.selected = order.status === value;
+
+    status.appendChild(option);
+});
+
+status.addEventListener('change', function() {
+    const updatedOrders = loadOrders();
+
+    const currentOrder = updatedOrders.find(function(item) {
+        return item.id === order.id;
+    });
+
+    if (!currentOrder) return;
+
+    currentOrder.status = status.value;
+
+    localStorage.setItem('orders', JSON.stringify(updatedOrders));
+
+    renderOrders();
+});
+
+        card.append(heading, customer, phone, date, items, total, status);
+
+        ordersList.appendChild(card);
+    });
+}
+
+renderOrders();
+const filterButtons = document.querySelectorAll('.order-filters button');
+
+filterButtons.forEach(function(button) {
+    button.classList.toggle('active', button.dataset.status === currentFilter);
+
+    button.addEventListener('click', function() {
+        currentFilter = button.dataset.status;
+
+        filterButtons.forEach(function(item) {
+            item.classList.toggle('active', item === button);
+        });
+
+        renderOrders();
+    });
+});

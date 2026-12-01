@@ -9,21 +9,7 @@ function addToCart(pizzaId, size) {
     const item = cart.find(function(element) {
         return element.id === pizzaId && (element.size || 25) === size;
     });
-function syncCart() {
-    cart = cart.filter(function(item) {
-        return pizzas.some(function(pizza) {
-            return pizza.id === item.id;
-        });
-    });
 
-    saveCart();
-
-    const mainCount = document.querySelector('#cart-count');
-    const detailCount = document.querySelector('#detail-cart-count');
-
-    if (mainCount) mainCount.textContent = getCartCount();
-    if (detailCount) detailCount.textContent = getCartCount();
-}
     if (item) {
         item.quantity++;
     } else {
@@ -49,7 +35,8 @@ function renderCart() {
     const cartTotal = document.querySelector('#cart-total');
 
     cartItems.innerHTML = '';
-
+    
+    syncCart();
     if (cart.length === 0) {
     cartItems.textContent = 'Корзина пуста';
     cartTotal.textContent = '0 ₸';
@@ -92,22 +79,6 @@ function renderCart() {
             saveCart();
             renderCart();
         });
-        function syncCart() {
-    cart = cart.filter(function(item) {
-        return pizzas.some(function(pizza) {
-            return pizza.id === item.id;
-        });
-    });
-
-    saveCart();
-
-    const mainCount = document.querySelector('#cart-count');
-    const detailCount = document.querySelector('#detail-cart-count');
-
-    if (mainCount) mainCount.textContent = getCartCount();
-    if (detailCount) detailCount.textContent = getCartCount();
-}
-
         row.querySelector('.minus-button').addEventListener('click', function() {
             item.quantity--;
 
@@ -158,7 +129,38 @@ orderForm.addEventListener('submit', function(event) {
         alert('Сначала добавьте пиццу в корзину!');
         return;
     }
+    const orders = JSON.parse(localStorage.getItem('orders') || '[]');
 
+    const items = cart.map(function(item) {
+    const pizza = pizzas.find(pizza => pizza.id === item.id);
+    const size = item.size || 25;
+
+    return {
+        id: pizza.id,
+        name: pizza.name,
+        size: size,
+        quantity: item.quantity,
+        price: getPizzaPrice(pizza, size)
+    };
+});
+
+    const total = items.reduce(function(sum, item) {
+    return sum + item.price * item.quantity;
+}, 0);
+
+    const order = {
+    id: crypto.randomUUID(),
+    name: name,
+    phone: phone,
+    items: items,
+    total: total,
+    date: new Date().toISOString(),
+    status: 'Новый'
+};
+
+    orders.push(order);
+
+    localStorage.setItem('orders', JSON.stringify(orders));
     alert('Спасибо, ' + name + '! Ваш заказ оформлен!');
 
     cart.length = 0;
